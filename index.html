@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleMatch – Outfit Recommendation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <span class="logo-accent">Style</span>Match
+      </a>
+
+      <nav class="nav-links">
+        <a href="#hero" class="nav-item active">Home</a>
+        <a href="#recommendations" class="nav-item">Recommendations</a>
+        <a href="#categories" class="nav-item">Categories</a>
+        <a href="#about" class="nav-item">About</a>
+      </nav>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search outfit style or name...">
+        <button id="searchBtn" class="search-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="hero-badge">Smart Styling Assistant</span>
+          <h1 class="hero-title">Find Your Perfect Outfit</h1>
+          <p class="hero-subtitle">
+            Get personalized outfit recommendations curated for any occasion, weather condition, and your personal style aesthetics.
+          </p>
+          <div class="hero-actions">
+            <!-- Navigation anchor to recommendations section -->
+            <a href="#recommendation" class="btn btn-primary">Get Recommendations</a>
+            <a href="#categories" class="btn btn-secondary">Explore Styles</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">50+</span>
+              <span class="stat-label">Curated Looks</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">5</span>
+              <span class="stat-label">Weather Modes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Free Suggestions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+          <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&auto=format&fit=crop&q=80" altt="Fashion lookbook display" class="hero-img">
+            <div class="hero-floating-card">
+              <div class="floating-icon">&#10024;</div>
+              <div>
+                <p class="floating-title">Trending Now</p>
+                <p class="floating-desc">Autumn Layered Minimalist</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outfit Recommender Section -->
+    <section id="recommendations" class="recommender-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">What are you dressing for?</h2>
+          <p class="section-subtitle">Select your preferences below to generate the most suitable outfit ideas.</p>
+        </div>
+
+        <!-- Filter Form Controls -->
+        <div class="filter-card">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="occasionSelect">Occasion</label>
+              <select id="occasionSelect" class="form-control">
+                <option value="all">Any Occasion</option>
+                <option value="Casual">Casual</option>
+                <option value="College">College</option>
+                <option value="Party">Party</option>
+                <option value="Formal">Formal</option>
+                <option value="Wedding">Wedding</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="weatherSelect">Weather</label>
+              <select id="weatherSelect" class="form-control">
+                <option value="all">Any Weather</option>
+                <option value="Sunny">Sunny</option>
+                <option value="Rainy">Rainy</option>
+                <option value="Cold">Cold</option>
+                <option value="Hot">Hot</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="styleSelect">Style</label>
+              <select id="styleSelect" class="form-control">
+                <option value="all">Any Style</option>
+                <option value="Casual">Casual</option>
+                <option value="Streetwear">Streetwear</option>
+                <option value="Formal">Formal</option>
+                <option value="Traditional">Traditional</option>
+                <option value="Sporty">Sporty</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button id="recommendBtn" class="btn btn-primary">Recommend Outfit</button>
+            <button id="resetBtn" class="btn btn-outline">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- Outfits Display & Sorting Header -->
+        <div class="results-bar">
+          <div class="results-count">
+            Showing <span id="outfitCount">0</span> recommendations
+          </div>
+          <div class="sort-wrapper">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect" class="form-control sort-control">
+              <option value="default">Default</option>
+              <option value="name">Name (A-Z)</option>
+              <option value="occasion">Occasion</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Outfit Cards Grid Container -->
+        <div id="outfitsGrid" class="outfits-grid">
+          <!-- Outfit cards rendered dynamically via JavaScript -->
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results hidden">
+          <div class="no-results-icon">&#128085;</div>
+          <h3>No matching outfits found</h3>
+          <p>Try adjusting your filters or search keywords to see more suggestions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Explore by Style Category</h2>
+          <p class="section-subtitle">Browse curated fashion styles matching your personal vibe.</p>
+        </div>
+
+        <div class="category-grid">
+          <div class="category-card" data-category="Casual">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=80" alt="Casual Style" class="category-img">
+            <div class="category-overlay">
+              <h3 class="category-title">Casual</h3>
+              <p class="category-desc">Effortless daily outfits</p>
+              <button class="btn btn-category">View Looks</button>
+            </div>
+          </div>
+
+          <div class="category-card" data-category="Formal">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&auto=format&fit=crop&q=80" alt="Formal Style" class="category-img">
+            <div class="category-overlay">
+              <h3 class="category-title">Formal</h3>
+              <p class="category-desc">Tailored elegance & suits</p>
+              <button class="btn btn-category">View Looks</button>
+            </div>
+          </div>
+
+          <div class="category-card" data-category="Streetwear">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&auto=format&fit=crop&q=80" alt="Streetwear Style" class="category-img">
+            <div class="category-overlay">
+              <h3 class="category-title">Streetwear</h3>
+              <p class="category-desc">Urban & oversized vibes</p>
+              <button class="btn btn-category">View Looks</button>
+            </div>
+          </div>
+
+          <div class="category-card" data-category="Traditional">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80" alt="Traditional Style" class="category-img">
+            <div class="category-overlay">
+              <h3 class="category-title">Traditional</h3>
+              <p class="category-desc">Ethnic & festive heritage</p>
+              <button class="btn btn-category">View Looks</button>
+            </div>
+          </div>
+
+          <div class="category-card" data-category="Sport">
+            <img src="https://images.unsplash.com/photo-1483721074573-586540da5703?w=500&auto=format&fit=crop&q=80" alt="Sportswear Style" class="category-img">
+            <div class="category-overlay">
+              <h3 class="category-title">Sportswear</h3>
+              <p class="category-desc">Athletic comfort & workout</p>
+              <button class="btn btn-category">View Looks</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="section-container">
+        <div class="about-card">
+          <div class="about-content">
+            <h2 class="about-title">About StyleMatch</h2>
+            <p class="about-text">
+              StyleMatch helps you discover outfit ideas based on your occasion, weather and personal style. Whether you are heading to a college lecture, attending a formal dinner, or enjoying a casual weekend brunch, our styling recommendations take the guesswork out of dressing well.
+            </p>
+            <div class="about-features">
+              <div class="feature-item">
+                <span class="feature-icon">&#9728;</span>
+                <span class="feature-name">Weather-adaptive</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">&#128084;</span>
+                <span class="feature-name">Occasion-ready</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">&#10024;</span>
+                <span class="feature-name">Trend-conscious</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Outfit Details Modal -->
+  <div id="outfitModal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <button id="closeModalBtn" class="modal-close" aria-label="Close dialog">&times;</button>
+      <div id="modalBody" class="modal-body">
+        <!-- Content inserted dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="brand-logo footer-logo">
+          <span class="logo-accent">Style</span>Match
+        </a>
+        <p class="footer-desc">Your personal style guide for every occasion and forecast.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#recommendations">Recommendations</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-event">
+        <h4>Event Info</h4>
+        <p class="event-tag">Made for Code &amp; Debug Challenge</p>
+        <p class="copyright">&copy; 2026 StyleMatch. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
